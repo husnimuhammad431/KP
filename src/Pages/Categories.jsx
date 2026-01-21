@@ -45,20 +45,7 @@ const categories = [
       "Otomasi Proses",
     ],
   },
-  {
-    icon: Heart,
-    title: "Kesehatan & Kecantikan",
-    description:
-      "Solusi teknologi yang disesuaikan untuk industri kesehatan dan wellness, dari sistem manajemen pasien hingga perangkat lunak salon kecantikan.",
-    color: "from-pink-500 to-pink-600",
-    solutions: [
-      "Sistem Manajemen Kesehatan",
-      "Perangkat Lunak Rekam Medis",
-      "Penjadwalan Appointment",
-      "Manajemen Inventori",
-      "Solusi POS",
-    ],
-  },
+  
   {
     icon: Factory,
     title: "Peralatan & Mesin Industri",

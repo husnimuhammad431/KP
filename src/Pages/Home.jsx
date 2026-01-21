@@ -10,8 +10,8 @@ export default function Home() {
     <div className="min-h-screen">
       <HeroSection />
       <ServicesPreview />
-      <NIBVerification />
       <WhyChooseUs />
+      <NIBVerification />
       <CategoriesPreview />
       <CTASection />
     </div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import {
   MapPin,
   Phone,
@@ -64,24 +65,58 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError("");
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      // EmailJS Configuration
+      const serviceId = "service_1z7amkj";
+      const templateId = "template_fgudqq8";
+      const publicKey = "365xMN3V0j7hz1Kkq";
 
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      company: "",
-      service: "",
-      message: "",
-    });
+      // Template parameters yang akan dikirim ke email
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        phone: formData.phone || "-",
+        company: formData.company || "-",
+        service: formData.service || "-",
+        message: formData.message,
+        to_email: "2206141@itg.ac.id", // Email tujuan
+      };
+
+      // Kirim email menggunakan EmailJS
+      await emailjs.send(serviceId, templateId, templateParams, publicKey);
+
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        company: "",
+        service: "",
+        message: "",
+      });
+
+      // Reset success message after 5 seconds
+      setTimeout(() => setIsSubmitted(false), 5000);
+    } catch (err) {
+      console.error("Email sending failed:", err);
+      console.error("Error details:", {
+        message: err.message,
+        text: err.text,
+        status: err.status,
+      });
+      setError(
+        `Maaf, terjadi kesalahan saat mengirim pesan. Error: ${err.text || err.message || "Unknown error"}. Silakan coba lagi atau hubungi kami melalui WhatsApp.`
+      );
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -199,6 +234,17 @@ export default function Contact() {
                   Isi formulir di bawah dan kami akan menghubungi Anda dalam 24
                   jam.
                 </p>
+
+                {/* Error Message */}
+                {error && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 text-sm"
+                  >
+                    {error}
+                  </motion.div>
+                )}
 
                 {isSubmitted ? (
                   <motion.div
