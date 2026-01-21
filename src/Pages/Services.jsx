@@ -157,7 +157,7 @@ export default function Services() {
             <span className="inline-block text-sm font-semibold tracking-wider uppercase text-blue-400 mb-4">
               Layanan Kami
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
               Solusi{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
                 IT End-to-End
@@ -189,9 +189,8 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className={`grid lg:grid-cols-2 gap-12 items-center ${
-                  index % 2 === 1 ? "lg:flex-row-reverse" : ""
-                }`}
+                className={`grid lg:grid-cols-2 gap-12 items-center ${index % 2 === 1 ? "lg:flex-row-reverse" : ""
+                  }`}
               >
                 <div className={index % 2 === 1 ? "lg:order-2" : ""}>
                   <div
@@ -215,9 +214,8 @@ export default function Services() {
                   </div>
                 </div>
                 <div
-                  className={`${
-                    index % 2 === 1 ? "lg:order-1" : ""
-                  } bg-gradient-to-br from-slate-50 to-slate-100 rounded-3xl p-10 aspect-square flex items-center justify-center`}
+                  className={`${index % 2 === 1 ? "lg:order-1" : ""
+                    } bg-gradient-to-br from-slate-50 to-slate-100 rounded-3xl p-10 aspect-square flex items-center justify-center`}
                 >
                   <div
                     className={`w-32 h-32 rounded-3xl bg-gradient-to-br ${service.color} flex items-center justify-center shadow-xl`}

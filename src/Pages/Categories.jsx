@@ -45,7 +45,7 @@ const categories = [
       "Otomasi Proses",
     ],
   },
-  
+
   {
     icon: Factory,
     title: "Peralatan & Mesin Industri",
@@ -116,7 +116,7 @@ export default function Categories() {
             <span className="inline-block text-sm font-semibold tracking-wider uppercase text-blue-400 mb-4">
               Kategori Bisnis
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
               Industri{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
                 yang Kami Layani

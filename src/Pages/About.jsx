@@ -100,13 +100,13 @@ export default function About() {
             <span className="inline-block text-sm font-semibold tracking-wider uppercase text-blue-400 mb-4">
               Tentang Kami
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
               Membangun Masa Depan{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
                 Teknologi
               </span>
             </h1>
-            <p className="text-xl text-slate-300 leading-relaxed">
+            <p className="text-lg text-slate-300 leading-relaxed">
               Panata Numasagi adalah penyedia solusi IT terkemuka di Indonesia,
               berkomitmen untuk menghadirkan solusi perangkat keras dan
               perangkat lunak yang inovatif untuk bisnis dari semua ukuran.
@@ -309,14 +309,12 @@ export default function About() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className={`relative flex items-center mb-8 ${
-                    index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-                  }`}
+                  className={`relative flex items-center mb-8 ${index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                    }`}
                 >
                   <div
-                    className={`w-full md:w-1/2 ${
-                      index % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"
-                    } pl-16 md:pl-0`}
+                    className={`w-full md:w-1/2 ${index % 2 === 0 ? "md:pr-12 md:text-right" : "md:pl-12"
+                      } pl-16 md:pl-0`}
                   >
                     <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
                       <span className="inline-block text-sm font-bold text-blue-600 mb-2">

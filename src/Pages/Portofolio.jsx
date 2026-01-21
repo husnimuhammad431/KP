@@ -105,7 +105,7 @@ const testimonials = [
 
 export default function Portfolio() {
   return (
-    
+
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <section className="relative py-24 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 overflow-hidden">
@@ -130,7 +130,7 @@ export default function Portfolio() {
             <span className="inline-block text-sm font-semibold tracking-wider uppercase text-blue-400 mb-4">
               Karya Kami
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 leading-tight">
               Portofolio &{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">
                 Proyek
@@ -214,12 +214,12 @@ export default function Portfolio() {
 
       {/* Testimonials */}
       <section className="">
-  
+
       </section>
 
       <CTASection />
     </div>
-    
+
   );
 }
 
