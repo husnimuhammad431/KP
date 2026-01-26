@@ -9,6 +9,7 @@ import Services from "@/pages/Services";
 import Categories from "@/pages/Categories";
 import Portfolio from "@/pages/Portofolio";
 import Contact from "@/pages/Contact";
+import Chat from "@/pages/Chat";
 
 export default function App() {
   return (
@@ -66,6 +67,11 @@ export default function App() {
               <Contact />
             </Layout>
           }
+        />
+
+        <Route
+          path="/chat"
+          element={<Chat />}
         />
       </Routes>
     </BrowserRouter>

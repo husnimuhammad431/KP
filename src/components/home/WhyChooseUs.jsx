@@ -73,14 +73,14 @@ export default function WhyChooseUs() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
               className="group"
             >
-              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 h-full border border-white/10 hover:border-blue-500/30 hover:bg-white/10 transition-all duration-300">
+              <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 h-full border border-white/10 hover:border-transparent transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:bg-gradient-to-br hover:from-blue-500/20 hover:to-indigo-500/20">
                 <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
-                  <reason.icon className="w-6 h-6 text-blue-400" />
+                  <reason.icon className="w-6 h-6 text-blue-400 group-hover:text-white transition-colors duration-300" />
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2">
                   {reason.title}
                 </h3>
-                <p className="text-slate-400 leading-relaxed">
+                <p className="text-slate-400 leading-relaxed group-hover:text-slate-200 transition-colors duration-300">
                   {reason.description}
                 </p>
               </div>

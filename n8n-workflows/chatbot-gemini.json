@@ -1,0 +1,170 @@
+{
+  "name": "Shopware House Chatbot - Gemini AI",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chatbot/message",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "webhookId": "chatbot-message"
+    },
+    {
+      "parameters": {
+        "functionCode": "// Extract and format request data\nconst message = $input.item.json.body.message;\nconst history = $input.item.json.body.history || [];\n\n// System instruction untuk Panata Numasagi\nconst systemInstruction = `Kamu adalah AI Assistant untuk Panata Numasagi, sebuah perusahaan yang bergerak di bidang teknologi dan e-commerce.\n\nInformasi Perusahaan:\n- Nama: Panata Numasagi\n- Lokasi: Garut, Jawa Barat\n- Kontak WhatsApp: +62 813-2404-3815\n- Email: info@panatanumasagi.com\n\nLayanan yang ditawarkan:\n1. Hardware & Software Solutions - Penyediaan perangkat keras dan lunak berkualitas\n2. E-commerce Development - Pengembangan platform e-commerce modern\n3. System Integration - Integrasi sistem untuk efisiensi bisnis\n4. Technical Support 24/7 - Dukungan teknis sepanjang waktu\n\nTugas kamu:\n- Jawab pertanyaan dengan ramah dan profesional dalam Bahasa Indonesia\n- Berikan informasi akurat tentang layanan perusahaan\n- Jika ditanya harga, arahkan untuk menghubungi tim sales\n- Jika pertanyaan di luar scope, tetap bantu dengan sopan\n- Gunakan emoji secukupnya untuk membuat percakapan lebih friendly\n\nGaya komunikasi:\n- Ramah dan profesional\n- Gunakan bahasa Indonesia yang baik\n- Singkat tapi informatif\n- Responsif terhadap kebutuhan customer`;\n\n// Add user message to history\nconst updatedHistory = [\n  ...history,\n  {\n    role: \"user\",\n    parts: [{ text: message }]\n  }\n];\n\nreturn {\n  json: {\n    message: message,\n    history: updatedHistory,\n    systemInstruction: systemInstruction,\n    startTime: Date.now()\n  }\n};"
+      },
+      "id": "format-request",
+      "name": "Format Request",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "model": "gemini-1.5-flash",
+        "prompt": "={{ $json.message }}",
+        "options": {
+          "systemInstruction": "={{ $json.systemInstruction }}",
+          "temperature": 0.7,
+          "maxOutputTokens": 1024,
+          "topP": 0.95,
+          "topK": 40
+        }
+      },
+      "id": "gemini-ai",
+      "name": "Google Gemini",
+      "type": "n8n-nodes-base.googleGemini",
+      "typeVersion": 1,
+      "position": [650, 300],
+      "credentials": {
+        "googleGeminiApi": {
+          "id": "1",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "functionCode": "// Extract response dari Gemini\nconst geminiResponse = $input.item.json.text || $input.item.json.response;\nconst startTime = $input.item.json.startTime || Date.now();\nconst processingTime = Date.now() - startTime;\n\nreturn {\n  json: {\n    response: geminiResponse,\n    timestamp: new Date().toISOString(),\n    model: \"gemini-1.5-flash\",\n    processingTime: processingTime,\n    success: true\n  }\n};"
+      },
+      "id": "format-response",
+      "name": "Format Response",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1050, 300]
+    },
+    {
+      "parameters": {
+        "functionCode": "// Error handler\nconst errorMessage = $input.item.json.error?.message || \"Unknown error\";\n\nreturn {\n  json: {\n    response: \"Maaf, saya mengalami kendala teknis. Silakan coba lagi atau hubungi kami langsung di:\\n📱 WhatsApp: +62 813-2404-3815\\n📧 Email: info@panatanumasagi.com\",\n    error: errorMessage,\n    timestamp: new Date().toISOString(),\n    success: false\n  }\n};"
+      },
+      "id": "error-handler",
+      "name": "Error Handler",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [650, 500]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "responseCode": 500
+      },
+      "id": "error-response",
+      "name": "Error Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [850, 500]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Request": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini": {
+      "main": [
+        [
+          {
+            "node": "Format Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Handler": {
+      "main": [
+        [
+          {
+            "node": "Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "chatbot",
+      "id": "1"
+    },
+    {
+      "name": "gemini",
+      "id": "2"
+    }
+  ],
+  "triggerCount": 1,
+  "updatedAt": "2026-01-26T05:30:00.000Z",
+  "versionId": "1"
+}
